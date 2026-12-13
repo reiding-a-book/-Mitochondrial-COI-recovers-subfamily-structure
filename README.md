@@ -57,11 +57,11 @@ The input data are two Excel workbooks in `Gene_data/Base/`:
 - **`targets_Loricariidae.xlsx`**: the in-group list of 29 species.
 - **`outgroup.xlsx`**: the out-group, two *Rhinelepinae* species (*Rhinelepis aspera* and *Pseudorinelepis genibarbis*), used to root the tree.
 
-Each workbook lists one species per row with the columns `species`, `genus`, `subfamily` and `sequencing_category`. `run_all.sh` reads both workbooks directly from that folder (path set by `INPUT_DIR` at the top of the script) and copies them to `~/tree/input/` before anything else runs. After retrieval, `code/enrich_base.py` writes the results back into the same workbooks. It adds the columns `accession`, `length_bp`, `ncbi_title`, `source_url`, `retrieved_utc` and `status`, so each workbook also records where every sequence came from.
+Each workbook lists one species per row with the columns `species`, `genus`, `subfamily` and `sequencing_category`. `run_all.sh` reads both workbooks directly from that folder (path set by `INPUT_DIR` at the top of the script) and copies them to `~/tree/input/` before anything else runs. After retrieval, `Analysis/enrich_base.py` writes the results back into the same workbooks. It adds the columns `accession`, `length_bp`, `ncbi_title`, `source_url`, `retrieved_utc` and `status`, so each workbook also records where every sequence came from.
 
 ### 2. Sequence retrieval (NCBI GenBank)
 
-`code/fetch_sequences.py` reads the species from the workbook (**openpyxl**) and, for each one, runs NCBI **esearch** on **nuccore** with this query:
+`analysis/fetch_sequences.py` reads the species from the workbook (**openpyxl**) and, for each one, runs NCBI **esearch** on **nuccore** with this query:
 
 ```bash
 "<species>"[Organism] AND ("COI"[Gene] OR "COX1"[Gene] OR "cytochrome c oxidase subunit I"[Title]) NOT UNVERIFIED[Keyword]
@@ -93,7 +93,7 @@ mafft --auto --quiet sequences_Loricariidae.fasta > aligned_Loricariidae.fasta
 
 ### 5. Alignment inspection (AliView)
 
-`aligned_Loricariidae.fasta` was opened in AliView and checked by eye for misaligned ends and gap placement. It was also translated with the vertebrate mitochondrial code (*Translate → Genetic code 2*) to confirm the reading frame. A script check confirmed that no sequence contains an internal stop codon. Alignment statistics come from IQ-TREE (Results). Uncorrected pairwise *p*-distances (pairwise deletion of gaps and ambiguities) were calculated with [`pdistance_stats.py`](code/pdistance_stats.py) and written to [`misc/pdistance_matrix.xlsx`](misc/pdistance_matrix.xlsx).
+`aligned_Loricariidae.fasta` was opened in AliView and checked by eye for misaligned ends and gap placement. It was also translated with the vertebrate mitochondrial code (*Translate → Genetic code 2*) to confirm the reading frame. A script check confirmed that no sequence contains an internal stop codon. Alignment statistics come from IQ-TREE (Results). Uncorrected pairwise *p*-distances (pairwise deletion of gaps and ambiguities) were calculated with [`pdistance_stats.py`](analysis/pdistance_stats.py) and written to [`misc/pdistance_matrix.xlsx`](misc/pdistance_matrix.xlsx).
 
 ```bash
 python code/pdistance_stats.py        # p-distances, group means, stop-codon check
