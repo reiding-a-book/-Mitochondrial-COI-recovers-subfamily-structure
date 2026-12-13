@@ -1,0 +1,2 @@
+Put one photo per species here, named Genus_species.jpg (e.g. Ancistrus_temminckii.jpg).
+The README's Appendix A links to these file names.
