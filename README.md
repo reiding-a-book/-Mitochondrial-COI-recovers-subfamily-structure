@@ -93,7 +93,7 @@ mafft --auto --quiet sequences_Loricariidae.fasta > aligned_Loricariidae.fasta
 
 ### 5. Alignment inspection (AliView)
 
-`aligned_Loricariidae.fasta` was opened in AliView and checked by eye for misaligned ends and gap placement. It was also translated with the vertebrate mitochondrial code (*Translate → Genetic code 2*) to confirm the reading frame. A script check confirmed that no sequence contains an internal stop codon. Alignment statistics come from IQ-TREE (Results). Uncorrected pairwise *p*-distances (pairwise deletion of gaps and ambiguities) were calculated with [`pdistance_stats.py`](analysis/pdistance_stats.py) and written to [`misc/pdistance_matrix.xlsx`](misc/pdistance_matrix.xlsx).
+`aligned_Loricariidae.fasta` was opened in AliView and checked by eye for misaligned ends and gap placement. It was also translated with the vertebrate mitochondrial code (*Translate → Genetic code 2*) to confirm the reading frame. A script check confirmed that no sequence contains an internal stop codon. Alignment statistics come from IQ-TREE (Results). Uncorrected pairwise *p*-distances (pairwise deletion of gaps and ambiguities) were calculated with [`pdistance_stats.py`](Analysis/pdistance_stats.py) and written to [`misc/pdistance_matrix.xlsx`](misc/pdistance_matrix.xlsx).
 
 ```bash
 python code/pdistance_stats.py        # p-distances, group means, stop-codon check
